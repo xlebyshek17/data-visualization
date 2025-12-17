@@ -364,4 +364,9 @@ CMakeFiles/lab08.dir/main.cpp.o: \
  /usr/include/wx-3.0/wx/file.h /usr/include/wx-3.0/wx/convauto.h \
  /usr/include/wx-3.0/wx/xrc/xmlreshandler.h \
  /usr/include/wx-3.0/wx/imaglist.h \
- /usr/include/wx-3.0/wx/generic/imaglist.h
+ /usr/include/wx-3.0/wx/generic/imaglist.h \
+ /home/kridtina/Desktop/biblioteki_graficzne/lab08/PrepareData.h \
+ /usr/include/c++/11/vector /usr/include/c++/11/bits/stl_uninitialized.h \
+ /usr/include/c++/11/bits/stl_vector.h \
+ /usr/include/c++/11/bits/stl_bvector.h \
+ /usr/include/c++/11/bits/vector.tcc

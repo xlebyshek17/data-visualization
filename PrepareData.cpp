@@ -1,63 +1,49 @@
+#include "PrepareData.h"
 #include <stdlib.h>
 #include <cmath>
 
-float FunctionData[100][3];
-int   NoPoints;
-
-void PrepareData(int fun)
+std::vector<DataPoint> PrepareData(int fun)
 {
- int i;
- float x,y;
- srand(376257);
+    std::vector<DataPoint> points;
+    srand(376257);
+    int NoPoints = 0;
 
- switch (fun)
-  {
-   case 0: NoPoints=5;
-           FunctionData[0][0]=-1.0;	FunctionData[0][1]= 1.0;	FunctionData[0][2]= 0.0;
-	       FunctionData[1][0]= 1.0;	FunctionData[1][1]= 1.0;	FunctionData[1][2]=25.0;
-	       FunctionData[2][0]= 1.0;	FunctionData[2][1]=-1.0;	FunctionData[2][2]= 5.0;
-	       FunctionData[3][0]=-1.0;	FunctionData[3][1]=-1.0;	FunctionData[3][2]=25.0;
-	       FunctionData[4][0]= 0.0;	FunctionData[4][1]= 0.0;	FunctionData[4][2]=15.0;
-	      break;
-   case 1: NoPoints=20;
-           for (i=0; i<NoPoints; i++)
-            {
-             x=4.8*(float(rand())/RAND_MAX)-2.4;
-             y=4.8*(float(rand())/RAND_MAX)-2.4;
-             FunctionData[i][0]=x;
-             FunctionData[i][1]=y;
-             FunctionData[i][2]=200*(float(rand())/RAND_MAX);
-            }
-          break;
-   case 2: NoPoints=100;
-           for (i=0; i<NoPoints; i++)
-            {
-             x=4.8*(float(rand())/RAND_MAX)-2.4;
-             y=4.8*(float(rand())/RAND_MAX)-2.4;
-             FunctionData[i][0]=x;
-             FunctionData[i][1]=y;
-             FunctionData[i][2]=x*(2*x-7)*(2*y+1)+2*y;
-            }
-          break;
-   case 3: NoPoints=10;
-           for (i=0; i<NoPoints; i++)
-            {
-             x=4.8*(float(rand())/RAND_MAX)-2.4;
-             y=4.8*(float(rand())/RAND_MAX)-2.4;
-             FunctionData[i][0]=x;
-             FunctionData[i][1]=y;
-             FunctionData[i][2]=x*sin(2*y);
-            }
-          break;
-   case 4: NoPoints=100;
-           for (i=0; i<NoPoints; i++)
-            {
-             x=2*(float(rand())/RAND_MAX)-1;
-             y=2*(float(rand())/RAND_MAX)-1;
-             FunctionData[i][0]=x;
-             FunctionData[i][1]=y;
-             FunctionData[i][2]=sin(8*(x*x+y*y));
-            }
-          break;
+    switch (fun)
+    {
+    case 0: 
+        points = {
+            {-1.0, 1.0, 0.0},
+            {1.0, 1.0, 25.0},
+            {1.0, -1.0, 5.0},
+            {-1.0, -1.0, 25.0},
+            {0.0, 0.0, 15.0}
+        };
+        break;
+    case 1: NoPoints = 20; break;
+    case 2: NoPoints = 100; break;
+    case 3: NoPoints = 10; break;
+    case 4: NoPoints = 100; break;
     }
+
+    if (fun > 0) {
+        points.resize(NoPoints);
+        for (int i = 0; i < NoPoints; i++)
+        {
+            float x = 4.8 * (float(rand()) / RAND_MAX) - 2.4;
+            float y = 4.8 * (float(rand()) / RAND_MAX) - 2.4;
+            float z = 0;
+
+            if (fun == 1)      z = 200 * (float(rand()) / RAND_MAX);
+            else if (fun == 2) z = x * (2 * x - 7) * (2 * y + 1) + 2 * y;
+            else if (fun == 3) z = x * sin(2 * y);
+            else if (fun == 4) {
+                x = 2 * (float(rand()) / RAND_MAX) - 1;
+                y = 2 * (float(rand()) / RAND_MAX) - 1;
+                z = sin(8 * (x * x + y * y));
+            }
+
+            points[i] = { x, y, z };
+        }
+    }
+    return points;
 }

@@ -1,5 +1,5 @@
 ///////////////////////////////////////////////////////////////////////////
-// C++ code generated with wxFormBuilder (version 3.10.1-0-g8feb16b3)
+// C++ code generated with wxFormBuilder (version 4.2.1-0-g80c4cb6)
 // http://www.wxformbuilder.org/
 //
 // PLEASE DO *NOT* EDIT THIS FILE!
@@ -64,7 +64,7 @@ MyFrame1::MyFrame1( wxWindow* parent, wxWindowID id, const wxString& title, cons
 
 	bSizer5->Add( 10, 0, 0, 0, 5 );
 
-	m_st_rotation = new wxStaticText( this, wxID_ANY, wxT("Obrot: 133 stopni"), wxDefaultPosition, wxDefaultSize, 0 );
+	m_st_rotation = new wxStaticText( this, wxID_ANY, wxT("Obrot: 133 stopni."), wxDefaultPosition, wxDefaultSize, 0 );
 	m_st_rotation->Wrap( -1 );
 	bSizer5->Add( m_st_rotation, 0, wxALIGN_CENTER_VERTICAL|wxALIGN_LEFT, 5 );
 
